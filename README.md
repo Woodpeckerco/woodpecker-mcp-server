@@ -221,10 +221,7 @@ Copyright 2025 Woodpecker.co S.A.
 
 ## Available Tools
 
-For agency accounts, use `listCompanies` to find a company ID. Pass its
-`companyId` on each tool call for that company. Omit `companyId` to use the
-main account represented by the API key; company selection does not carry over
-between calls.
+All tools except `listCompanies` accept an optional integer `companyId`. For agency accounts, get the ID from `listCompanies` and pass it on each call. Omit it to use the account associated with your API key.
 
 For campaign and step creation, `deliveryTimes` contains `deliveryDays`
 (an array of weekday names from `MONDAY` through `SUNDAY`),
@@ -244,7 +241,6 @@ outreach.
 Create a Woodpecker email campaign with one email step and minimal configuration.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `name` (string, optional): Campaign name
 - `timezone` (string, optional): Campaign timezone (defaults to user's timezone if omitted)
 - `dailyEnroll` (integer, optional): Daily prospect enrollment limit (safe default if omitted)
@@ -257,7 +253,6 @@ Create a Woodpecker email campaign with one email step and minimal configuration
 Create a Woodpecker LinkedIn campaign with one profile visit step.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `name` (string, optional): Campaign name
 - `timezone` (string, optional): Campaign timezone (defaults to user's timezone if omitted)
 - `dailyEnroll` (integer, optional): Daily prospect enrollment limit (safe default if omitted)
@@ -268,7 +263,6 @@ Create a Woodpecker LinkedIn campaign with one profile visit step.
 Create a Woodpecker LinkedIn campaign with one connection request step.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `name` (string, optional): Campaign name
 - `timezone` (string, optional): Campaign timezone (defaults to user's timezone if omitted)
 - `dailyEnroll` (integer, optional): Daily prospect enrollment limit (safe default if omitted)
@@ -280,7 +274,6 @@ Create a Woodpecker LinkedIn campaign with one connection request step.
 Create a Woodpecker LinkedIn campaign with one direct message step.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `name` (string, optional): Campaign name
 - `timezone` (string, optional): Campaign timezone (defaults to user's timezone if omitted)
 - `dailyEnroll` (integer, optional): Daily prospect enrollment limit (safe default if omitted)
@@ -292,7 +285,6 @@ Create a Woodpecker LinkedIn campaign with one direct message step.
 Create a Woodpecker LinkedIn campaign with one InMail message step.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `name` (string, optional): Campaign name
 - `timezone` (string, optional): Campaign timezone (defaults to user's timezone if omitted)
 - `dailyEnroll` (integer, optional): Daily prospect enrollment limit (safe default if omitted)
@@ -304,7 +296,6 @@ Create a Woodpecker LinkedIn campaign with one InMail message step.
 List one page of up to 50 campaigns, with optional status filtering.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `pageNumber` (integer): Page number (1-based)
 - `statuses` (array, optional): Filter by status (RUNNING, DRAFT, EDITED, PAUSED, STOPPED, COMPLETED)
 
@@ -312,21 +303,18 @@ List one page of up to 50 campaigns, with optional status filtering.
 Get detailed campaign structure including all steps and configurations.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `campaignId` (integer): Campaign ID
 
 #### `retrieveCampaignStatistics`
 Fetch campaign performance metrics and analytics.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `campaignId` (integer): Campaign ID
 
 #### `updateCampaignSettings`
 Modify campaign-wide settings including name, email accounts, daily limits and timezone.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `campaignId` (integer): Campaign ID
 - `name` (string): Campaign name
 - `emailAccountIds` (array of integers): List of email account IDs
@@ -337,12 +325,9 @@ Modify campaign-wide settings including name, email accounts, daily limits and t
 Generate Woodpecker app URL for campaign access.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID returned by `listCompanies`; omit to build a URL for the current account
 - `campaignId` (integer): Campaign ID
 
 #### Campaign Control
-
-Each campaign control tool also accepts optional `companyId` for an agency company.
 
 - `runCampaign(campaignId)`: Start campaign execution
 - `pauseCampaign(campaignId)`: Pause campaign
@@ -358,7 +343,6 @@ Add follow-up steps to campaigns in `DRAFT` or `EDITED` status.
 Add an email follow-up step to a campaign.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `campaignId` (integer): Campaign ID
 - `parentId` (string): Parent step ID
 - `versions` (array, optional): Email content versions (max 5; one empty version if omitted)
@@ -369,7 +353,6 @@ Add an email follow-up step to a campaign.
 Add a LinkedIn profile visit follow-up step to a campaign.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `campaignId` (integer): Campaign ID
 - `parentId` (string): Parent step ID
 - `linkedinAccountId` (integer, optional): LinkedIn account ID
@@ -379,7 +362,6 @@ Add a LinkedIn profile visit follow-up step to a campaign.
 Add a LinkedIn connection request follow-up step to a campaign.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `campaignId` (integer): Campaign ID
 - `parentId` (string): Parent step ID
 - `linkedinAccountId` (integer, optional): LinkedIn account ID
@@ -390,7 +372,6 @@ Add a LinkedIn connection request follow-up step to a campaign.
 Add a LinkedIn direct message follow-up step to a campaign.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `campaignId` (integer): Campaign ID
 - `parentId` (string): Parent step ID
 - `linkedinAccountId` (integer, optional): LinkedIn account ID
@@ -401,7 +382,6 @@ Add a LinkedIn direct message follow-up step to a campaign.
 Add a LinkedIn InMail message follow-up step to a campaign.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `campaignId` (integer): Campaign ID
 - `parentId` (string): Parent step ID
 - `linkedinAccountId` (integer, optional): LinkedIn account ID
@@ -412,7 +392,6 @@ Add a LinkedIn InMail message follow-up step to a campaign.
 Change the delivery days and time intervals of an email step.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `campaignId` (integer): Campaign ID
 - `stepId` (string): Step ID
 - `payload` (string): JSON-encoded delivery configuration. For example, `{"delivery_time":{"WEDNESDAY":[{"from":"09:00","to":"17:00"}]}}`
@@ -421,7 +400,6 @@ Change the delivery days and time intervals of an email step.
 Update email content, subject lines, signatures and tracking settings.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `campaignId` (integer): Campaign ID
 - `stepId` (string): Step ID
 - `versionId` (string): Version ID
@@ -434,7 +412,6 @@ Update email content, subject lines, signatures and tracking settings.
 Update LinkedIn connection request, direct message, or InMail content.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `campaignId` (integer): Campaign ID
 - `stepId` (string): Step ID
 - `versionId` (string): Version ID
@@ -445,7 +422,6 @@ Update LinkedIn connection request, direct message, or InMail content.
 Remove steps from campaigns.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `campaignId` (integer): Campaign ID
 - `stepId` (string): Step ID
 
@@ -455,7 +431,6 @@ Remove steps from campaigns.
 Adds new prospects to your global prospect list without enrolling them in any campaign.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `prospectsPayload` (string): JSON array of prospect data
 
 **Notes:**
@@ -467,7 +442,6 @@ Adds new prospects to your global prospect list without enrolling them in any ca
 Enroll prospects in a campaign without updating existing prospect data. Enrollment can trigger outreach and may restart a completed campaign.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `campaignId` (integer): Campaign ID
 - `prospectsPayload` (string): JSON-encoded array of prospect objects
 
@@ -477,7 +451,6 @@ Enroll prospects in a campaign without updating existing prospect data. Enrollme
 Updates existing prospects in your global database or adds new ones if they don't exist.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `prospectsPayload` (string): JSON array of prospect data with updates
 
 **Notes:**
@@ -490,7 +463,6 @@ Updates existing prospects in your global database or adds new ones if they don'
 Update prospect data while enrolling the supplied prospects in a campaign. Enrollment can trigger outreach and may restart a completed campaign.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `campaignId` (integer): Campaign ID
 - `prospectsPayload` (string): JSON-encoded array of prospect objects with updates
 
@@ -498,7 +470,6 @@ Update prospect data while enrolling the supplied prospects in a campaign. Enrol
 List one page of up to 50 prospects from the account's global database.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `pageNumber` (integer): Page number (1-based indexing)
 
 **Notes:**
@@ -510,7 +481,6 @@ List one page of up to 50 prospects from the account's global database.
 List one page of up to 50 prospects enrolled in a campaign.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `campaignId` (integer): Campaign ID
 - `pageNumber` (integer): Page number (1-based)
 
@@ -518,7 +488,6 @@ List one page of up to 50 prospects enrolled in a campaign.
 Search the account's global prospect database and return one page of up to 50 matches.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `pageNumber` (integer): Page number (1-based indexing)
 - `searchCriteria` (object, optional): Search field names mapped to arrays of string values
 - `filterCriteria` (object, optional): Filter field names mapped to string values
@@ -557,7 +526,6 @@ Search the account's global prospect database and return one page of up to 50 ma
 Permanently deletes prospects from your database and/or specific campaigns.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `prospectIds` (string): Comma-separated numeric prospect IDs to delete. Spaces and tabs around commas are allowed
 - `campaignIds` (string, optional): Comma-separated numeric campaign IDs from which to remove prospects. Spaces and tabs around commas are allowed
 
@@ -584,7 +552,6 @@ The result contains the company list in the top-level `companies` array.
 List one page of up to 50 mailboxes that match the selected filter.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `pageNumber` (integer, optional): Page number (1-based, defaults to 1)
 - `filter` (string): Filter to use when listing mailboxes (SMTP, SMTP_AVAILABLE_FOR_CAMPAIGN, IMAP, ALL)
 
@@ -592,7 +559,6 @@ List one page of up to 50 mailboxes that match the selected filter.
 List one page of up to 50 LinkedIn accounts that match the selected filter.
 
 **Parameters:**
-- `companyId` (integer, optional): Agency company ID from `listCompanies`; omit for the current account
 - `pageNumber` (integer, optional): Page number (1-based, defaults to 1)
 - `filter` (string): Filter to use when listing accounts (ALL, AVAILABLE_FOR_CAMPAIGN)
 
